@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Karya</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #4e54c8, #8f94fb);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    header p {
+      margin: 5px 0 0;
+    }
+
+    nav {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    nav button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      background: #4e54c8;
+      color: white;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    nav button:hover {
+      background: #6c70f5;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card .info {
+      padding: 15px;
+    }
+
+    .card .info h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .card .info p {
+      margin: 10px 0 0;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #222;
+      color: #ddd;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Portofolio Karya</h1>
+    <p>Menampilkan hasil karya terbaik saya</p>
+  </header>
+
+  <nav>
+    <button onclick="filterSelection('all')">Semua</button>
+    <button onclick="filterSelection('desain')">Desain</button>
+    <button onclick="filterSelection('foto')">Fotografi</button>
+    <button onclick="filterSelection('web')">Website</button>
+  </nav>
+
+  <section class="gallery" id="gallery">
+    <div class="card desain">
+      <img src="https://picsum.photos/400/200?random=1" alt="Desain">
+      <div class="info">
+        <h3>Desain Poster</h3>
+        <p>Poster kreatif dengan tema minimalis modern.</p>
+      </div>
+    </div>
+
+    <div class="card foto">
+      <img src="https://picsum.photos/400/200?random=2" alt="Foto">
+      <div class="info">
+        <h3>Fotografi Alam</h3>
+        <p>Foto pemandangan dengan nuansa natural dan segar.</p>
+      </div>
+    </div>
+
+    <div class="card web">
+      <img src="https://picsum.photos/400/200?random=3" alt="Website">
+      <div class="info">
+        <h3>Website Portfolio</h3>
+        <p>Website modern dengan desain responsif.</p>
+      </div>
+    </div>
+
+    <div class="card desain">
+      <img src="https://picsum.photos/400/200?random=4" alt="Desain">
+      <div class="info">
+        <h3>Logo Branding</h3>
+        <p>Logo profesional untuk identitas brand.</p>
+      </div>
+    </div>
+
+    <div class="card foto">
+      <img src="https://picsum.photos/400/200?random=5" alt="Foto">
+      <div class="info">
+        <h3>Potret Hitam Putih</h3>
+        <p>Eksplorasi ekspresi dalam nuansa monokrom.</p>
+      </div>
+    </div>
+
+    <div class="card web">
+      <img src="https://picsum.photos/400/200?random=6" alt="Website">
+      <div class="info">
+        <h3>Toko Online</h3>
+        <p>Website e-commerce sederhana dengan fitur cart.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Portofolio Karya Terbaik. Dibuat Oleh Siswa SMKS SHALATIYAH BITIN JURUSAN TKJ ❤</p>
+  </footer>
+
+  <script>
+    function filterSelection(category) {
+      let cards = document.getElementsByClassName("card");
+      if (category === "all") category = "";
+      for (let i = 0; i < cards.length; i++) {
+        cards[i].style.display = cards[i].className.indexOf(category) > -1 ? "block" : "none";
+      }
+    }
+
+    // Default tampilkan semua
+    filterSelection("all");
+  </script>
+</body>
+</html>
